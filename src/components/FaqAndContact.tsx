@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import {
+  ArrowLeft,
   ArrowRight,
   ChevronDown,
   Mail,
@@ -8,14 +9,17 @@ import {
   Phone,
   UserCheck,
 } from 'lucide-react';
-import { buildWhatsAppUrl, CONTACT, FAQS } from '../data/tomnaData';
+import { buildWhatsAppUrl, CONTACT } from '../data/tomnaData';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface FaqAndContactProps {
   onOpenRfq: (productName?: string) => void;
 }
 
 export const FaqAndContact: React.FC<FaqAndContactProps> = ({ onOpenRfq }) => {
+  const { t, isRtl } = useLanguage();
   const [openIdx, setOpenIdx] = useState<number | null>(0);
+  const ArrowIcon = isRtl ? ArrowLeft : ArrowRight;
 
   return (
     <section id="faq" className="bg-white py-20 sm:py-24">
@@ -24,19 +28,20 @@ export const FaqAndContact: React.FC<FaqAndContactProps> = ({ onOpenRfq }) => {
           {/* FAQ Column */}
           <div className="lg:col-span-7">
             <div className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#C6A764]">
-              Buyer Information
+              {t.faqContact.faqEyebrow}
             </div>
             <h2 className="font-serif text-3xl font-semibold text-[#101A56] sm:text-4xl">
-              Frequently Asked{' '}
-              <span className="text-[#6B0F7C]">Questions</span>
+              {t.faqContact.faqTitlePrefix}{' '}
+              <span className="text-[#6B0F7C]">
+                {t.faqContact.faqTitleHighlight}
+              </span>
             </h2>
             <p className="mt-3 text-[15px] text-[#101A56]/75">
-              Quick answers on seasonality, packaging, grading machinery, and
-              international shipping terms.
+              {t.faqContact.faqSubtitle}
             </p>
 
             <div className="mt-8 space-y-3">
-              {FAQS.map((item, idx) => {
+              {t.faqContact.faqs.map((item, idx) => {
                 const isOpen = openIdx === idx;
                 return (
                   <div
@@ -51,7 +56,7 @@ export const FaqAndContact: React.FC<FaqAndContactProps> = ({ onOpenRfq }) => {
                       type="button"
                       onClick={() => setOpenIdx(isOpen ? null : idx)}
                       aria-expanded={isOpen}
-                      className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left cursor-pointer"
+                      className="flex w-full items-center justify-between gap-4 px-5 py-4 text-start cursor-pointer"
                     >
                       <span className="text-sm font-bold text-[#101A56] sm:text-[15px]">
                         {item.q}
@@ -77,14 +82,13 @@ export const FaqAndContact: React.FC<FaqAndContactProps> = ({ onOpenRfq }) => {
           <div id="contact" className="lg:col-span-5">
             <div className="sticky top-28 rounded-3xl bg-[#101A56] p-6 text-white shadow-soft sm:p-8">
               <div className="text-xs font-bold uppercase tracking-[0.18em] text-[#C6A764]">
-                Direct Export Desk
+                {t.faqContact.deskEyebrow}
               </div>
               <h3 className="mt-2 font-serif text-2xl font-semibold sm:text-3xl">
-                Ready to Start Your Next Shipment?
+                {t.faqContact.deskTitle}
               </h3>
               <p className="mt-2.5 text-sm leading-relaxed text-white/75">
-                Get current harvest pricing, FOB/CIF quotes, container loading
-                schedules, or custom retail packaging options.
+                {t.faqContact.deskSubtitle}
               </p>
 
               {/* Featured Sales Contact: Mariam Edward */}
@@ -95,7 +99,7 @@ export const FaqAndContact: React.FC<FaqAndContactProps> = ({ onOpenRfq }) => {
                   </div>
                   <div>
                     <div className="text-[11px] font-bold uppercase tracking-wider text-[#DAC084]">
-                      {CONTACT.salesRole}
+                      {t.faqContact.salesRole}
                     </div>
                     <div className="text-base font-bold text-white">
                       {CONTACT.salesName}
@@ -104,20 +108,22 @@ export const FaqAndContact: React.FC<FaqAndContactProps> = ({ onOpenRfq }) => {
                 </div>
                 <div className="mt-3.5 flex flex-wrap gap-2">
                   <a
-                    href={buildWhatsAppUrl()}
+                    href={buildWhatsAppUrl(t.floatingWhatsapp.defaultMsg)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#25D366] px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#1EBD5A]"
                   >
                     <MessageCircle className="h-4 w-4" />
-                    <span>WhatsApp {CONTACT.whatsappRaw}</span>
+                    <span dir="ltr">
+                      {t.faqContact.whatsappBtn} {CONTACT.whatsappRaw}
+                    </span>
                   </a>
                   <a
                     href={`tel:${CONTACT.whatsappDisplay.replace(/\s+/g, '')}`}
                     className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-white/20"
                   >
                     <Phone className="h-3.5 w-3.5" />
-                    Call
+                    {t.faqContact.callBtn}
                   </a>
                 </div>
               </div>
@@ -129,14 +135,17 @@ export const FaqAndContact: React.FC<FaqAndContactProps> = ({ onOpenRfq }) => {
                   className="flex items-center gap-3 text-white/85 transition-colors hover:text-[#DAC084]"
                 >
                   <Mail className="h-4 w-4 shrink-0 text-[#C6A764]" />
-                  <span>{CONTACT.email}</span>
+                  <span dir="ltr">{CONTACT.email}</span>
                 </a>
                 <a
                   href={`tel:${CONTACT.officePhone.replace(/\s+/g, '')}`}
                   className="flex items-center gap-3 text-white/85 transition-colors hover:text-[#DAC084]"
                 >
                   <Phone className="h-4 w-4 shrink-0 text-[#C6A764]" />
-                  <span>Office: {CONTACT.officePhone}</span>
+                  <span>
+                    {t.faqContact.officeLabel}:{' '}
+                    <span dir="ltr">{CONTACT.officePhone}</span>
+                  </span>
                 </a>
                 <a
                   href={CONTACT.egyptMapUrl}
@@ -146,14 +155,18 @@ export const FaqAndContact: React.FC<FaqAndContactProps> = ({ onOpenRfq }) => {
                 >
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#C6A764]" />
                   <span>
-                    <strong className="text-white">Egypt HQ:</strong>{' '}
+                    <strong className="text-white">
+                      {t.faqContact.egyptHqLabel}
+                    </strong>{' '}
                     {CONTACT.egyptAddress}
                   </span>
                 </a>
                 <div className="flex items-start gap-3 text-white/85">
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#D07EE8]" />
                   <span>
-                    <strong className="text-white">Chile Office:</strong>{' '}
+                    <strong className="text-white">
+                      {t.faqContact.chileOfficeLabel}
+                    </strong>{' '}
                     {CONTACT.chileAddress}
                   </span>
                 </div>
@@ -164,8 +177,8 @@ export const FaqAndContact: React.FC<FaqAndContactProps> = ({ onOpenRfq }) => {
                 onClick={() => onOpenRfq()}
                 className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#C6A764] px-6 py-3.5 text-sm font-bold text-[#0B123C] transition-colors hover:bg-[#DAC084] cursor-pointer"
               >
-                <span>Open B2B Request for Quote (RFQ)</span>
-                <ArrowRight className="h-4 w-4" />
+                <span>{t.faqContact.openRfqBtn}</span>
+                <ArrowIcon className="h-4 w-4" />
               </button>
             </div>
           </div>

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { CheckCircle2, Mail, MessageCircle, X } from 'lucide-react';
 import { buildWhatsAppUrl, CONTACT, PRODUCTS } from '../data/tomnaData';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface RfqModalProps {
   open: boolean;
@@ -13,15 +14,23 @@ export const RfqModal: React.FC<RfqModalProps> = ({
   initialProduct = '',
   onClose,
 }) => {
-  const [product, setProduct] = useState(initialProduct || 'Cured Red Garlic (Egypt)');
+  const { t } = useLanguage();
+  const [product, setProduct] = useState(
+    initialProduct || 'Cured Red Garlic (Egypt)',
+  );
   const [name, setName] = useState('');
   const [company, setCompany] = useState('');
   const [email, setEmail] = useState('');
   const [destination, setDestination] = useState('');
-  const [volume, setVolume] = useState('1 × 40ft Reefer FCL');
-  const [packaging, setPackaging] = useState('Telescopic Cartons (10 / 13.6 kg)');
+  const [volume, setVolume] = useState(t.rfq.volumes[1]);
+  const [packaging, setPackaging] = useState(t.rfq.packagingOptions[0]);
   const [notes, setNotes] = useState('');
   const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    setVolume(t.rfq.volumes[1]);
+    setPackaging(t.rfq.packagingOptions[0]);
+  }, [t]);
 
   useEffect(() => {
     if (open) {
@@ -33,15 +42,15 @@ export const RfqModal: React.FC<RfqModalProps> = ({
   if (!open) return null;
 
   const formattedMessage = [
-    `Hello ${CONTACT.salesName}, I'd like an export quote from Tomna:`,
-    `• Product: ${product}`,
-    company ? `• Company: ${company}` : null,
-    name ? `• Name: ${name}` : null,
-    email ? `• Email: ${email}` : null,
-    destination ? `• Destination Port / Country: ${destination}` : null,
-    `• Estimated Volume: ${volume}`,
-    `• Packaging: ${packaging}`,
-    notes ? `• Notes: ${notes}` : null,
+    t.rfq.messageHeader,
+    `• ${t.rfq.msgFields.product}: ${product}`,
+    company ? `• ${t.rfq.msgFields.company}: ${company}` : null,
+    name ? `• ${t.rfq.msgFields.name}: ${name}` : null,
+    email ? `• ${t.rfq.msgFields.email}: ${email}` : null,
+    destination ? `• ${t.rfq.msgFields.destination}: ${destination}` : null,
+    `• ${t.rfq.msgFields.volume}: ${volume}`,
+    `• ${t.rfq.msgFields.packaging}: ${packaging}`,
+    notes ? `• ${t.rfq.msgFields.notes}: ${notes}` : null,
   ]
     .filter(Boolean)
     .join('\n');
@@ -59,7 +68,7 @@ export const RfqModal: React.FC<RfqModalProps> = ({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Request Export Quote"
+      aria-label={t.rfq.eyebrow}
       className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B123C]/70 p-4 backdrop-blur-sm"
       onClick={onClose}
     >
@@ -70,13 +79,14 @@ export const RfqModal: React.FC<RfqModalProps> = ({
         <div className="flex items-start justify-between gap-4">
           <div>
             <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#C6A764]">
-              B2B Request for Quote
+              {t.rfq.eyebrow}
             </div>
             <h3 className="mt-1 font-serif text-2xl font-semibold text-[#101A56]">
-              Get Export Pricing &amp; Availability
+              {t.rfq.title}
             </h3>
             <p className="mt-1 text-xs text-[#101A56]/65">
-              Handled directly by {CONTACT.salesName} ({CONTACT.whatsappDisplay})
+              {t.rfq.handledBy} {CONTACT.salesName} (
+              <span dir="ltr">{CONTACT.whatsappDisplay}</span>)
             </p>
           </div>
           <button
@@ -93,11 +103,11 @@ export const RfqModal: React.FC<RfqModalProps> = ({
           <div className="mt-6 rounded-2xl border border-[#25D366]/30 bg-[#25D366]/8 p-6 text-center">
             <CheckCircle2 className="mx-auto h-10 w-10 text-[#128C7E]" />
             <h4 className="mt-3 text-lg font-bold text-[#101A56]">
-              Your RFQ is Ready to Send!
+              {t.rfq.readyTitle}
             </h4>
             <p className="mt-1.5 text-sm text-[#101A56]/75">
-              For the fastest response, send your structured inquiry directly to{' '}
-              <strong>{CONTACT.salesName}</strong> on WhatsApp or via email:
+              {t.rfq.readyDescStart} <strong>{CONTACT.salesName}</strong>{' '}
+              {t.rfq.readyDescEnd}
             </p>
 
             <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
@@ -108,14 +118,14 @@ export const RfqModal: React.FC<RfqModalProps> = ({
                 className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#1EBD5A]"
               >
                 <MessageCircle className="h-4 w-4" />
-                Send via WhatsApp
+                {t.rfq.sendWhatsapp}
               </a>
               <a
                 href={mailtoHref}
                 className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#101A56] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#6B0F7C]"
               >
                 <Mail className="h-4 w-4" />
-                Send via Email
+                {t.rfq.sendEmail}
               </a>
             </div>
 
@@ -124,14 +134,14 @@ export const RfqModal: React.FC<RfqModalProps> = ({
               onClick={() => setSubmitted(false)}
               className="mt-4 text-xs font-semibold text-[#101A56]/65 underline cursor-pointer"
             >
-              Edit inquiry details
+              {t.rfq.editDetails}
             </button>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
             <div>
               <label className="mb-1.5 block text-xs font-bold text-[#101A56]">
-                Product / Variety *
+                {t.rfq.productLabel}
               </label>
               <select
                 value={product}
@@ -140,18 +150,20 @@ export const RfqModal: React.FC<RfqModalProps> = ({
                 className="w-full rounded-xl border border-[#101A56]/15 bg-[#FAFAF8] px-3.5 py-2.5 text-sm text-[#101A56] focus:border-[#6B0F7C] focus:outline-none"
               >
                 {PRODUCTS.map((p) => {
-                  const label = `${p.name} (${p.origin})`;
+                  const value = `${p.name} (${p.origin})`;
+                  const loc = t.catalog.products[p.id];
+                  const label = `${loc?.name || p.name} (${t.catalog.origins[p.origin]})`;
                   return (
-                    <option key={p.id} value={label}>
+                    <option key={p.id} value={value}>
                       {label}
                     </option>
                   );
                 })}
                 <option value="Mixed Produce / Custom Program">
-                  Mixed Produce / Custom Program
+                  {t.rfq.mixedOption}
                 </option>
                 <option value="New Destination / Export Inquiry">
-                  New Destination / Export Inquiry
+                  {t.rfq.newDestOption}
                 </option>
               </select>
             </div>
@@ -159,26 +171,26 @@ export const RfqModal: React.FC<RfqModalProps> = ({
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <label className="mb-1.5 block text-xs font-bold text-[#101A56]">
-                  Full Name *
+                  {t.rfq.fullNameLabel}
                 </label>
                 <input
                   type="text"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Your name"
+                  placeholder={t.rfq.fullNamePlaceholder}
                   className="w-full rounded-xl border border-[#101A56]/15 bg-[#FAFAF8] px-3.5 py-2.5 text-sm text-[#101A56] focus:border-[#6B0F7C] focus:outline-none"
                 />
               </div>
               <div>
                 <label className="mb-1.5 block text-xs font-bold text-[#101A56]">
-                  Company Name
+                  {t.rfq.companyLabel}
                 </label>
                 <input
                   type="text"
                   value={company}
                   onChange={(e) => setCompany(e.target.value)}
-                  placeholder="Importer / Retailer"
+                  placeholder={t.rfq.companyPlaceholder}
                   className="w-full rounded-xl border border-[#101A56]/15 bg-[#FAFAF8] px-3.5 py-2.5 text-sm text-[#101A56] focus:border-[#6B0F7C] focus:outline-none"
                 />
               </div>
@@ -187,27 +199,28 @@ export const RfqModal: React.FC<RfqModalProps> = ({
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <label className="mb-1.5 block text-xs font-bold text-[#101A56]">
-                  Business Email *
+                  {t.rfq.emailLabel}
                 </label>
                 <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="buyer@company.com"
+                  placeholder={t.rfq.emailPlaceholder}
+                  dir="ltr"
                   className="w-full rounded-xl border border-[#101A56]/15 bg-[#FAFAF8] px-3.5 py-2.5 text-sm text-[#101A56] focus:border-[#6B0F7C] focus:outline-none"
                 />
               </div>
               <div>
                 <label className="mb-1.5 block text-xs font-bold text-[#101A56]">
-                  Destination Country / Port *
+                  {t.rfq.destinationLabel}
                 </label>
                 <input
                   type="text"
                   required
                   value={destination}
                   onChange={(e) => setDestination(e.target.value)}
-                  placeholder="e.g., Rotterdam, NL"
+                  placeholder={t.rfq.destinationPlaceholder}
                   className="w-full rounded-xl border border-[#101A56]/15 bg-[#FAFAF8] px-3.5 py-2.5 text-sm text-[#101A56] focus:border-[#6B0F7C] focus:outline-none"
                 />
               </div>
@@ -216,46 +229,47 @@ export const RfqModal: React.FC<RfqModalProps> = ({
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <label className="mb-1.5 block text-xs font-bold text-[#101A56]">
-                  Estimated Volume
+                  {t.rfq.volumeLabel}
                 </label>
                 <select
                   value={volume}
                   onChange={(e) => setVolume(e.target.value)}
                   className="w-full rounded-xl border border-[#101A56]/15 bg-[#FAFAF8] px-3.5 py-2.5 text-sm text-[#101A56] focus:border-[#6B0F7C] focus:outline-none"
                 >
-                  <option>Trial Shipment / LCL</option>
-                  <option>1 × 40ft Reefer FCL</option>
-                  <option>2–5 Containers</option>
-                  <option>Annual Supply Contract</option>
+                  {t.rfq.volumes.map((v) => (
+                    <option key={v} value={v}>
+                      {v}
+                    </option>
+                  ))}
                 </select>
               </div>
               <div>
                 <label className="mb-1.5 block text-xs font-bold text-[#101A56]">
-                  Preferred Packaging
+                  {t.rfq.packagingLabel}
                 </label>
                 <select
                   value={packaging}
                   onChange={(e) => setPackaging(e.target.value)}
                   className="w-full rounded-xl border border-[#101A56]/15 bg-[#FAFAF8] px-3.5 py-2.5 text-sm text-[#101A56] focus:border-[#6B0F7C] focus:outline-none"
                 >
-                  <option>Telescopic Cartons (10 / 13.6 kg)</option>
-                  <option>Mesh Bags (5 / 10 / 20 kg)</option>
-                  <option>Retail Barcoded Mesh Sleeves</option>
-                  <option>Open-Top Wooden / Plastic / Carton</option>
-                  <option>Punnets / IQF Bulk (10 / 25 kg)</option>
+                  {t.rfq.packagingOptions.map((pack) => (
+                    <option key={pack} value={pack}>
+                      {pack}
+                    </option>
+                  ))}
                 </select>
               </div>
             </div>
 
             <div>
               <label className="mb-1.5 block text-xs font-bold text-[#101A56]">
-                Caliber, Target Delivery &amp; Notes
+                {t.rfq.notesLabel}
               </label>
               <textarea
                 rows={3}
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
-                placeholder="Preferred size (e.g., 50–60 mm), Incoterms (FOB/CIF), target ETD..."
+                placeholder={t.rfq.notesPlaceholder}
                 className="w-full rounded-xl border border-[#101A56]/15 bg-[#FAFAF8] px-3.5 py-2.5 text-sm text-[#101A56] focus:border-[#6B0F7C] focus:outline-none"
               />
             </div>
@@ -265,7 +279,7 @@ export const RfqModal: React.FC<RfqModalProps> = ({
                 type="submit"
                 className="flex-1 rounded-full bg-[#101A56] px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-[#6B0F7C] cursor-pointer"
               >
-                Prepare Quote Inquiry
+                {t.rfq.submitBtn}
               </button>
               <a
                 href={buildWhatsAppUrl(formattedMessage)}
@@ -274,7 +288,7 @@ export const RfqModal: React.FC<RfqModalProps> = ({
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#1EBD5A]"
               >
                 <MessageCircle className="h-4 w-4" />
-                Direct WhatsApp
+                {t.rfq.directWhatsapp}
               </a>
             </div>
           </form>

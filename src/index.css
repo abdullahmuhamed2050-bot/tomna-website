@@ -13,6 +13,7 @@
 
   --font-serif: "Playfair Display", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-arabic: "Cairo", "Plus Jakarta Sans", -apple-system, sans-serif;
 }
 
 @layer base {
@@ -21,6 +22,19 @@
     background-color: var(--color-canvas);
     color: var(--color-navy);
     overflow-x: clip;
+  }
+
+  html[dir="rtl"] {
+    font-family: var(--font-arabic);
+  }
+
+  html[dir="rtl"] .font-serif {
+    font-family: var(--font-arabic);
+    font-style: normal;
+  }
+
+  html[dir="rtl"] .italic {
+    font-style: normal;
   }
 
   body {

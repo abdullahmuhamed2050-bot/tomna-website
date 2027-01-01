@@ -1,4 +1,5 @@
 import React from 'react';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface TomnaLogoProps {
   variant?: 'dark' | 'light';
@@ -9,6 +10,7 @@ export const TomnaLogo: React.FC<TomnaLogoProps> = ({
   variant = 'dark',
   className = '',
 }) => {
+  const { t } = useLanguage();
   const textColor = variant === 'light' ? '#FFFFFF' : '#101A56';
 
   return (
@@ -17,7 +19,7 @@ export const TomnaLogo: React.FC<TomnaLogoProps> = ({
         <img
           src="/images/tomna-logo.png"
           alt="Tomna logo"
-          className="h-11 w-auto object-contain shrink-0"
+          className="h-10 sm:h-11 w-auto object-contain shrink-0"
         />
       ) : (
         <>
@@ -32,12 +34,12 @@ export const TomnaLogo: React.FC<TomnaLogoProps> = ({
               style={{ color: textColor }}
             >
               tomna
-              <sup className="ml-0.5 text-[10px] font-sans font-semibold opacity-70">
+              <sup className="ms-0.5 text-[10px] font-sans font-semibold opacity-70">
                 ™
               </sup>
             </span>
             <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#C6A765]">
-              Agricultural Investment
+              {t.brandTagline}
             </span>
           </div>
         </>

@@ -3,8 +3,9 @@ import { geoNaturalEarth1, geoPath } from 'd3-geo';
 import { feature } from 'topojson-client';
 import type { Topology, GeometryCollection } from 'topojson-specification';
 import worldAtlas from 'world-atlas/countries-110m.json';
-import { ArrowRight, Globe2, MapPin } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Globe2, MapPin } from 'lucide-react';
 import { EXPORT_HUBS, EXPORT_MARKETS, type ExportMarket } from '../data/tomnaData';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface ExportMapProps {
   onOpenRfq: (productName?: string) => void;
@@ -19,8 +20,10 @@ const REGIONS = [
 ] as const;
 
 export const ExportMap: React.FC<ExportMapProps> = ({ onOpenRfq }) => {
+  const { t, isRtl } = useLanguage();
   const [activeRegion, setActiveRegion] = useState<string>('All Regions');
   const [hovered, setHovered] = useState<ExportMarket | null>(null);
+  const ArrowIcon = isRtl ? ArrowLeft : ArrowRight;
 
   const width = 960;
   const height = 470;
@@ -48,9 +51,26 @@ export const ExportMap: React.FC<ExportMapProps> = ({ onOpenRfq }) => {
     (m) => activeRegion === 'All Regions' || m.region === activeRegion,
   );
 
-  // Choose primary origin hub for curved shipping arc
   const getOrigin = (dest: ExportMarket) =>
     dest.region === 'Americas' ? EXPORT_HUBS[1] : EXPORT_HUBS[0];
+
+  const getDisplayName = (m: ExportMarket) => {
+    if (m.hub) {
+      return m.name.includes('Chile') ? t.map.chileOriginName : t.map.egyptOriginName;
+    }
+    return t.map.countryNames[m.name] || m.name;
+  };
+
+  const getDisplayOriginNote = (m: ExportMarket) => {
+    if (m.hub) {
+      return m.name.includes('Chile') ? t.map.chileOriginNote : t.map.egyptOriginNote;
+    }
+    const orig = getOrigin(m);
+    const origName = orig.name.includes('Chile')
+      ? t.catalog.origins.Chile
+      : t.catalog.origins.Egypt;
+    return `${t.map.primaryOrigin}: ${origName}`;
+  };
 
   return (
     <section
@@ -62,16 +82,14 @@ export const ExportMap: React.FC<ExportMapProps> = ({ onOpenRfq }) => {
           <div className="max-w-2xl">
             <div className="mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#C6A764]">
               <Globe2 className="h-4 w-4" />
-              Global Export Footprint
+              {t.map.eyebrow}
             </div>
             <h2 className="font-serif text-3xl font-semibold text-white sm:text-4xl">
-              Shipping from Egypt &amp; Chile to{' '}
-              <span className="italic text-[#DAC084]">12 Global Markets</span>
+              {t.map.titlePrefix}{' '}
+              <span className="italic text-[#DAC084]">{t.map.titleHighlight}</span>
             </h2>
             <p className="mt-3 text-[15px] text-white/75">
-              Accurate origin hubs and active destination corridors across North
-              America, South America, Europe, the Middle East, Asia, and
-              Australia.
+              {t.map.subtitle}
             </p>
           </div>
 
@@ -87,7 +105,7 @@ export const ExportMap: React.FC<ExportMapProps> = ({ onOpenRfq }) => {
                     : 'border border-white/20 bg-white/5 text-white/80 hover:bg-white/15'
                 }`}
               >
-                {region}
+                {t.map.regions[region] || region}
               </button>
             ))}
           </div>
@@ -95,7 +113,10 @@ export const ExportMap: React.FC<ExportMapProps> = ({ onOpenRfq }) => {
 
         <div className="mt-10 grid gap-6 lg:grid-cols-12">
           {/* Interactive SVG Map */}
-          <div className="relative overflow-hidden rounded-3xl border border-white/12 bg-[#101A56]/70 p-3 sm:p-5 lg:col-span-8">
+          <div
+            className="relative overflow-hidden rounded-3xl border border-white/12 bg-[#101A56]/70 p-3 sm:p-5 lg:col-span-8"
+            dir="ltr"
+          >
             <svg
               viewBox={`0 0 ${width} ${height}`}
               className="h-auto w-full select-none"
@@ -207,26 +228,25 @@ export const ExportMap: React.FC<ExportMapProps> = ({ onOpenRfq }) => {
             </svg>
 
             {/* Hover Tooltip Banner inside Map */}
-            <div className="mt-3 flex min-h-[48px] flex-wrap items-center justify-between gap-2 rounded-2xl border border-white/10 bg-[#0B123C]/80 px-4 py-2.5 text-xs sm:text-sm">
+            <div
+              dir={isRtl ? 'rtl' : 'ltr'}
+              className="mt-3 flex min-h-[48px] flex-wrap items-center justify-between gap-2 rounded-2xl border border-white/10 bg-[#0B123C]/80 px-4 py-2.5 text-xs sm:text-sm"
+            >
               {hovered ? (
                 <>
                   <div className="flex items-center gap-2 font-bold text-white">
                     <MapPin className="h-4 w-4 text-[#C6A764]" />
-                    <span>{hovered.name}</span>
+                    <span>{getDisplayName(hovered)}</span>
                     <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-medium text-white/80">
-                      {hovered.region}
+                      {t.map.regions[hovered.region] || hovered.region}
                     </span>
                   </div>
                   <span className="text-xs text-[#DAC084]">
-                    {hovered.originNote ||
-                      `Primary Origin: ${getOrigin(hovered).name.replace(' (Origin Hub)', '')}`}
+                    {getDisplayOriginNote(hovered)}
                   </span>
                 </>
               ) : (
-                <span className="text-white/65">
-                  Hover or tap any destination pin or select a country from the
-                  list to inspect shipping lanes.
-                </span>
+                <span className="text-white/65">{t.map.defaultHint}</span>
               )}
             </div>
           </div>
@@ -236,7 +256,7 @@ export const ExportMap: React.FC<ExportMapProps> = ({ onOpenRfq }) => {
             <div>
               <div className="flex items-center justify-between border-b border-white/10 pb-3">
                 <h3 className="text-sm font-bold uppercase tracking-wider text-[#DAC084]">
-                  Active Destinations
+                  {t.map.activeDestinations}
                 </h3>
                 <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-xs font-bold text-white">
                   {visibleMarkets.length}
@@ -253,14 +273,14 @@ export const ExportMap: React.FC<ExportMapProps> = ({ onOpenRfq }) => {
                       onMouseEnter={() => setHovered(market)}
                       onFocus={() => setHovered(market)}
                       onClick={() => setHovered(market)}
-                      className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-left text-xs font-semibold transition-all cursor-pointer ${
+                      className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-start text-xs font-semibold transition-all cursor-pointer ${
                         isActive
                           ? 'border-[#C6A764] bg-[#C6A764]/20 text-white'
                           : 'border-white/10 bg-white/5 text-white/85 hover:border-white/30'
                       }`}
                     >
                       <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#C6A764]" />
-                      <span className="truncate">{market.name}</span>
+                      <span className="truncate">{getDisplayName(market)}</span>
                     </button>
                   );
                 })}
@@ -268,17 +288,17 @@ export const ExportMap: React.FC<ExportMapProps> = ({ onOpenRfq }) => {
 
               <div className="mt-6 space-y-2.5 border-t border-white/10 pt-4 text-xs text-white/75">
                 <div className="flex items-center gap-2.5">
-                  <span className="h-3 w-3 rounded-full bg-[#C6A764] ring-2 ring-white/50" />
+                  <span className="h-3 w-3 shrink-0 rounded-full bg-[#C6A764] ring-2 ring-white/50" />
                   <span>
-                    <strong className="text-white">Egypt Hub:</strong> Cairo ·
-                    EU, MENA, Eurasia, Asia
+                    <strong className="text-white">{t.map.egyptHubLabel}</strong>{' '}
+                    {t.map.egyptHubDesc}
                   </span>
                 </div>
                 <div className="flex items-center gap-2.5">
-                  <span className="h-3 w-3 rounded-full bg-[#D07EE8] ring-2 ring-white/50" />
+                  <span className="h-3 w-3 shrink-0 rounded-full bg-[#D07EE8] ring-2 ring-white/50" />
                   <span>
-                    <strong className="text-white">Chile Hub:</strong> Santiago
-                    · Americas Counter-Season
+                    <strong className="text-white">{t.map.chileHubLabel}</strong>{' '}
+                    {t.map.chileHubDesc}
                   </span>
                 </div>
               </div>
@@ -286,11 +306,11 @@ export const ExportMap: React.FC<ExportMapProps> = ({ onOpenRfq }) => {
 
             <button
               type="button"
-              onClick={() => onOpenRfq('New Destination / Export Inquiry')}
+              onClick={() => onOpenRfq(t.map.ctaProductValue)}
               className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#C6A764] px-5 py-3 text-sm font-bold text-[#0B123C] transition-colors hover:bg-[#DAC084] cursor-pointer"
             >
-              <span>Ship to Your Port</span>
-              <ArrowRight className="h-4 w-4" />
+              <span>{t.map.ctaPort}</span>
+              <ArrowIcon className="h-4 w-4" />
             </button>
           </div>
         </div>

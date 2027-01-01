@@ -1,9 +1,11 @@
 import React from 'react';
 import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { buildWhatsAppUrl, CONTACT } from '../data/tomnaData';
+import { useLanguage } from '../i18n/LanguageContext';
 import { TomnaLogo } from './TomnaLogo';
 
 export const Footer: React.FC = () => {
+  const { t } = useLanguage();
   const year = new Date().getFullYear();
 
   return (
@@ -14,9 +16,7 @@ export const Footer: React.FC = () => {
           <div className="lg:col-span-1">
             <TomnaLogo variant="light" />
             <p className="mt-4 text-xs leading-relaxed text-white/70">
-              Vertically integrated grower and exporter of fresh &amp; cured
-              garlic, seasonal produce, and IQF frozen goods from Egypt and
-              Chile to 12 global markets.
+              {t.footer.description}
             </p>
             <div className="mt-5 flex items-center gap-2.5">
               <a
@@ -52,49 +52,49 @@ export const Footer: React.FC = () => {
           {/* Quick Links */}
           <div>
             <h4 className="text-xs font-bold uppercase tracking-[0.16em] text-[#C6A764]">
-              Explore
+              {t.footer.explore}
             </h4>
             <ul className="mt-4 space-y-2.5 text-sm text-white/75">
               <li>
-                <a href="#about" className="hover:text-white transition-colors">
-                  About Tomna
+                <a href="#about" className="transition-colors hover:text-white">
+                  {t.footer.links.about}
                 </a>
               </li>
               <li>
                 <a
                   href="#products"
-                  className="hover:text-white transition-colors"
+                  className="transition-colors hover:text-white"
                 >
-                  Product Catalog
+                  {t.footer.links.products}
                 </a>
               </li>
               <li>
                 <a
                   href="#calendar"
-                  className="hover:text-white transition-colors"
+                  className="transition-colors hover:text-white"
                 >
-                  Seasonal Calendar
+                  {t.footer.links.calendar}
                 </a>
               </li>
               <li>
                 <a
                   href="#facilities"
-                  className="hover:text-white transition-colors"
+                  className="transition-colors hover:text-white"
                 >
-                  Packhouse &amp; Certifications
+                  {t.footer.links.facilities}
                 </a>
               </li>
               <li>
                 <a
                   href="#export-map"
-                  className="hover:text-white transition-colors"
+                  className="transition-colors hover:text-white"
                 >
-                  Export Map
+                  {t.footer.links.exportMap}
                 </a>
               </li>
               <li>
-                <a href="#faq" className="hover:text-white transition-colors">
-                  FAQ
+                <a href="#faq" className="transition-colors hover:text-white">
+                  {t.footer.links.faq}
                 </a>
               </li>
             </ul>
@@ -103,7 +103,7 @@ export const Footer: React.FC = () => {
           {/* Offices */}
           <div>
             <h4 className="text-xs font-bold uppercase tracking-[0.16em] text-[#C6A764]">
-              Global Offices
+              {t.footer.offices}
             </h4>
             <ul className="mt-4 space-y-3 text-sm text-white/75">
               <li className="flex items-start gap-2.5">
@@ -112,16 +112,20 @@ export const Footer: React.FC = () => {
                   href={CONTACT.egyptMapUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-white transition-colors"
+                  className="transition-colors hover:text-white"
                 >
-                  <strong className="text-white block">Egypt HQ</strong>
+                  <strong className="block text-white">
+                    {t.footer.egyptHq}
+                  </strong>
                   {CONTACT.egyptAddress}
                 </a>
               </li>
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#D07EE8]" />
                 <div>
-                  <strong className="text-white block">Chile Operations</strong>
+                  <strong className="block text-white">
+                    {t.footer.chileOps}
+                  </strong>
                   {CONTACT.chileAddress}
                 </div>
               </li>
@@ -131,37 +135,37 @@ export const Footer: React.FC = () => {
           {/* Sales Desk */}
           <div>
             <h4 className="text-xs font-bold uppercase tracking-[0.16em] text-[#C6A764]">
-              Export Sales
+              {t.footer.sales}
             </h4>
             <ul className="mt-4 space-y-3 text-sm text-white/75">
               <li>
                 <div className="font-bold text-white">{CONTACT.salesName}</div>
                 <a
-                  href={buildWhatsAppUrl()}
+                  href={buildWhatsAppUrl(t.floatingWhatsapp.defaultMsg)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-1 inline-flex items-center gap-2 text-[#6EE7A0] hover:text-[#A7F3C2] transition-colors"
+                  className="mt-1 inline-flex items-center gap-2 text-[#6EE7A0] transition-colors hover:text-[#A7F3C2]"
                 >
                   <MessageCircle className="h-4 w-4" />
-                  WhatsApp: {CONTACT.whatsappRaw}
+                  <span dir="ltr">WhatsApp: {CONTACT.whatsappRaw}</span>
                 </a>
               </li>
               <li>
                 <a
                   href={`tel:${CONTACT.officePhone.replace(/\s+/g, '')}`}
-                  className="inline-flex items-center gap-2 hover:text-white transition-colors"
+                  className="inline-flex items-center gap-2 transition-colors hover:text-white"
                 >
                   <Phone className="h-4 w-4 text-[#C6A764]" />
-                  {CONTACT.officePhone}
+                  <span dir="ltr">{CONTACT.officePhone}</span>
                 </a>
               </li>
               <li>
                 <a
                   href={`mailto:${CONTACT.email}`}
-                  className="inline-flex items-center gap-2 hover:text-white transition-colors"
+                  className="inline-flex items-center gap-2 transition-colors hover:text-white"
                 >
                   <Mail className="h-4 w-4 text-[#C6A764]" />
-                  {CONTACT.email}
+                  <span dir="ltr">{CONTACT.email}</span>
                 </a>
               </li>
             </ul>
@@ -169,10 +173,8 @@ export const Footer: React.FC = () => {
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-white/55 sm:flex-row">
-          <p>
-            © {year} Tomna for Agricultural Investment. All rights reserved.
-          </p>
-          <p>GlobalG.A.P. · GRASP · ISO 9001:2015 Certified Exporter</p>
+          <p>{t.footer.rights(year)}</p>
+          <p>{t.footer.certLine}</p>
         </div>
       </div>
     </footer>
