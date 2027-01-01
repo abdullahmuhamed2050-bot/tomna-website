@@ -182,6 +182,8 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({ onOpenRfq }) => 
                     <img
                       src={product.image}
                       alt={`${loc.name} — ${loc.originLabel}`}
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <div className="absolute start-3.5 top-3.5 flex flex-wrap gap-2">

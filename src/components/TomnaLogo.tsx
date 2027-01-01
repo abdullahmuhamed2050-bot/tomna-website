@@ -17,7 +17,7 @@ export const TomnaLogo: React.FC<TomnaLogoProps> = ({
     <div className={`inline-flex items-center gap-2.5 select-none ${className}`}>
       {variant === 'dark' ? (
         <img
-          src="/images/tomna-logo.png"
+          src="/images/tomna-logo.webp"
           alt="Tomna logo"
           className="h-10 sm:h-11 w-auto object-contain shrink-0"
         />

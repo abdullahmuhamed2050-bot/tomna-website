@@ -84,7 +84,7 @@ export const PRODUCTS: ProductItem[] = [
     category: 'garlic',
     origin: 'Egypt',
     badge: 'Fresh Season',
-    image: '/images/egypt-garlic-harvest.jpg',
+    image: '/images/egypt-garlic-harvest.webp',
     description:
       'Early-season fresh green garlic with mild pungency, crisp stalks, and vibrant reddish-purple outer skins — harvested and trimmed by hand.',
     availabilityText: 'Feb – Apr',
@@ -104,7 +104,7 @@ export const PRODUCTS: ProductItem[] = [
     category: 'garlic',
     origin: 'Egypt',
     badge: 'Top Export',
-    image: '/images/egypt-garlic-harvest.jpg',
+    image: '/images/egypt-garlic-harvest.webp',
     description:
       'Naturally cured Egyptian red garlic offering bold aroma, tight purple-striped skins, and extended export shelf life for global retail & wholesale.',
     availabilityText: 'Apr – Sep',
@@ -126,7 +126,7 @@ export const PRODUCTS: ProductItem[] = [
     category: 'garlic',
     origin: 'Egypt',
     badge: 'Fresh Season',
-    image: '/images/egypt-garlic-harvest.jpg',
+    image: '/images/egypt-garlic-harvest.webp',
     description:
       'Freshly lifted young white garlic with tender cloves and bright pearl outer layers, ideal for European and Mediterranean fresh markets.',
     availabilityText: 'Feb – Apr',
@@ -146,7 +146,7 @@ export const PRODUCTS: ProductItem[] = [
     category: 'garlic',
     origin: 'Egypt',
     badge: 'Extended Window',
-    image: '/images/egypt-garlic-harvest.jpg',
+    image: '/images/egypt-garlic-harvest.webp',
     description:
       'Long-storage Egyptian cured white garlic, machine-graded across five precise calibers with retail-ready barcoded sleeves or bulk export cartons.',
     availabilityText: 'Apr – Nov',
@@ -169,7 +169,7 @@ export const PRODUCTS: ProductItem[] = [
     category: 'garlic',
     origin: 'Chile',
     badge: 'Counter-Season',
-    image: '/images/chile-violet-garlic.jpg',
+    image: '/images/chile-violet-garlic.webp',
     description:
       'Premium Chilean violet garlic harvested during the southern hemisphere counter-season — completing Tomna’s uninterrupted 12-month global supply.',
     availabilityText: 'Nov – Mar',
@@ -189,7 +189,7 @@ export const PRODUCTS: ProductItem[] = [
     category: 'fresh',
     origin: 'Egypt',
     badge: 'Air & Sea Freight',
-    image: '/images/fresh-produce-export.jpg',
+    image: '/images/fresh-produce-export.webp',
     description:
       'Export-grade Egyptian strawberries grown for firm texture, glossy color, and high Brix sweetness, packed into chilled retail punnets.',
     availabilityText: 'Dec – Mar',
@@ -208,7 +208,7 @@ export const PRODUCTS: ProductItem[] = [
     category: 'fresh',
     origin: 'Egypt',
     badge: 'Seedless Varieties',
-    image: '/images/fresh-produce-export.jpg',
+    image: '/images/fresh-produce-export.webp',
     description:
       'Crisp, sweet Egyptian seedless table grapes cooled rapidly after harvest to preserve bloom, crunch, and long transit stability.',
     availabilityText: 'May – Sep',
@@ -232,7 +232,7 @@ export const PRODUCTS: ProductItem[] = [
     category: 'fresh',
     origin: 'Chile',
     badge: 'Counter-Season',
-    image: '/images/fresh-produce-export.jpg',
+    image: '/images/fresh-produce-export.webp',
     description:
       'High-altitude Chilean blueberries spanning eight commercial cultivars for firm bite and steady winter supply to North America, Europe, and Asia.',
     availabilityText: 'Nov – Feb',
@@ -257,7 +257,7 @@ export const PRODUCTS: ProductItem[] = [
     category: 'fresh',
     origin: 'Egypt',
     badge: 'Bulk & Retail',
-    image: '/images/fresh-produce-export.jpg',
+    image: '/images/fresh-produce-export.webp',
     description:
       'Firm, golden Spanish yellow and deep Italian red onions cured for dry outer skins and dependable sea-freight performance.',
     availabilityText: 'Feb – Dec',
@@ -276,7 +276,7 @@ export const PRODUCTS: ProductItem[] = [
     category: 'fresh',
     origin: 'Egypt',
     badge: 'Hand-Picked',
-    image: '/images/fresh-produce-export.jpg',
+    image: '/images/fresh-produce-export.webp',
     description:
       'Tender, bright green Egyptian snow peas and sugar snap pods harvested during peak winter season and packed directly into retail punnets.',
     availabilityText: 'Mid-Nov – Apr',
@@ -294,7 +294,7 @@ export const PRODUCTS: ProductItem[] = [
     category: 'frozen',
     origin: 'Egypt',
     badge: '36 Months Shelf Life',
-    image: '/images/frozen-iqf-produce.jpg',
+    image: '/images/frozen-iqf-produce.webp',
     description:
       'Individually quick-frozen fruits and smooth aseptic/frozen fruit pulps locking in peak-season flavor, color, and nutrients for foodservice & industry.',
     availabilityText: 'Year-Round',
@@ -316,7 +316,7 @@ export const PRODUCTS: ProductItem[] = [
     category: 'frozen',
     origin: 'Egypt',
     badge: '36 Months Shelf Life',
-    image: '/images/frozen-iqf-produce.jpg',
+    image: '/images/frozen-iqf-produce.webp',
     description:
       'Clean-sorted, blanched, and flash-frozen Egyptian vegetables available in bulk foodservice cartons or private-label retail packs.',
     availabilityText: 'Year-Round',

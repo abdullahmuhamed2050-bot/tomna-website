@@ -28,8 +28,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenRfq }) => {
     >
       {/* Background image (fast, crisp, zero heavy .mov video lag) */}
       <img
-        src="/images/hero-garlic-field.jpg"
+        src="/images/hero-garlic-field.webp"
         alt="Aerial view of sunlit garlic farmland rows in Egypt"
+        fetchPriority="high"
+        decoding="async"
         className="absolute inset-0 h-full w-full object-cover object-center"
       />
       {/* Directional gradient overlay so text side always has crisp contrast */}

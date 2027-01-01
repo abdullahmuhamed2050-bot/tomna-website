@@ -11,9 +11,9 @@ import { CERTIFICATIONS } from '../data/tomnaData';
 import { useLanguage } from '../i18n/LanguageContext';
 
 const FACILITY_MEDIA = [
-  { image: '/images/packhouse-sorting.jpg', icon: Wrench },
-  { image: '/images/quality-lab.jpg', icon: FlaskConical },
-  { image: '/images/cold-chain-export.jpg', icon: ThermometerSnowflake },
+  { image: '/images/packhouse-sorting.webp', icon: Wrench },
+  { image: '/images/quality-lab.webp', icon: FlaskConical },
+  { image: '/images/cold-chain-export.webp', icon: ThermometerSnowflake },
 ];
 
 export const FacilitiesAndCerts: React.FC = () => {
@@ -50,6 +50,8 @@ export const FacilitiesAndCerts: React.FC = () => {
                   <img
                     src={media.image}
                     alt={item.title}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
                   />
                   <span className="absolute start-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-[#101A56]/90 px-3 py-1 text-[11px] font-bold text-[#E9D7AA] backdrop-blur-sm">

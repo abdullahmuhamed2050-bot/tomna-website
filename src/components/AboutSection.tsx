@@ -31,8 +31,10 @@ export const AboutSection: React.FC = () => {
             <div className="relative">
               <div className="overflow-hidden rounded-3xl shadow-soft">
                 <img
-                  src="/images/egypt-garlic-harvest.jpg"
+                  src="/images/egypt-garlic-harvest.webp"
                   alt="Freshly cured Egyptian red and white garlic bulbs in wooden crate"
+                  loading="lazy"
+                  decoding="async"
                   className="aspect-[4/3] w-full object-cover"
                 />
               </div>
