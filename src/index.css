@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #101A56;
+  --color-navy-deep: #0B123C;
+  --color-navy-soft: #1B2770;
+  --color-purple: #6B0F7C;
+  --color-purple-light: #8E24A3;
+  --color-gold: #C6A764;
+  --color-gold-light: #DAC084;
+  --color-canvas: #FAFAF8;
+  --color-surface: #F1F2F6;
+
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-navy);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    margin: 0;
+  }
+}
+
+.bg-grid-subtle {
+  background-image:
+    linear-gradient(to right, rgba(16, 26, 86, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 26, 86, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.glass-nav {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.shadow-soft {
+  box-shadow: 0 12px 36px -12px rgba(16, 26, 86, 0.12);
+}
+
+.shadow-card {
+  box-shadow: 0 4px 20px -6px rgba(16, 26, 86, 0.08);
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2.6s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+/* Custom slim scrollbar for horizontal calendar on mobile */
+.slim-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+.slim-scroll::-webkit-scrollbar-track {
+  background: #f1f2f6;
+  border-radius: 9999px;
+}
+.slim-scroll::-webkit-scrollbar-thumb {
+  background: #c6a764;
+  border-radius: 9999px;
+}
